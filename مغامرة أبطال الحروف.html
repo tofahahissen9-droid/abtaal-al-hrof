@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة أبطال الحروف</title>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--g:#2e9e5b;--y:#ffc83d;--o:#ff8a3d;--b:#3b9be8;--p:#a56ce0;--r:#ef5b5b;--ink:#2b3a4a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Arial",sans-serif;color:var(--ink);background:linear-gradient(#bfe8ff 0%,#e8f9d9 55%,#8fd49a 100%);background-attachment:fixed;overflow-x:hidden}
+#forest{position:fixed;inset:auto 0 0 0;font-size:clamp(34px,7vw,64px);display:flex;justify-content:space-around;opacity:.9;pointer-events:none;z-index:0}
+#hud{position:relative;z-index:2;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px}
+.pill{background:#fff;border-radius:30px;padding:8px 16px;font-weight:700;box-shadow:0 3px 0 #0001}
+.ib{border:0;background:#fff;border-radius:50%;width:46px;height:46px;font-size:22px;cursor:pointer;box-shadow:0 3px 0 #0002}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:6px 14px 110px}
+.card{background:#fff;border-radius:28px;padding:20px;box-shadow:0 8px 0 #0001;text-align:center;animation:pop .4s}
+h1{font-size:clamp(30px,7vw,48px);margin:6px 0;color:var(--g);text-shadow:2px 2px 0 var(--y)}
+h2{font-size:clamp(21px,4.6vw,30px);margin:8px 0}
+.btn{font:inherit;font-weight:800;font-size:clamp(19px,4.5vw,26px);border:0;border-radius:20px;padding:14px 26px;min-height:58px;color:#fff;background:var(--g);box-shadow:0 6px 0 #1b6b3b;cursor:pointer;margin:6px;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #1b6b3b}
+.btn.o{background:var(--o);box-shadow:0 6px 0 #b85a1c}.btn.b{background:var(--b);box-shadow:0 6px 0 #1f6aa8}.btn.p{background:var(--p);box-shadow:0 6px 0 #6e3fa8}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{font-size:clamp(60px,18vw,110px);line-height:1.1;animation:bob 2.5s infinite}
+.letters{font-size:30px;letter-spacing:8px;color:var(--p);animation:bob 3s infinite}
+input{font:inherit;font-size:24px;padding:12px 16px;border-radius:16px;border:3px solid var(--b);width:min(320px,90%);text-align:center;margin:8px}
+.node{display:flex;align-items:center;gap:14px;width:100%;background:#fff6d6;border:4px solid var(--y);border-radius:24px;padding:14px 18px;margin:14px 0;font:inherit;font-size:clamp(18px,4.5vw,24px);font-weight:800;cursor:pointer;text-align:right;color:var(--ink)}
+.node .ic{font-size:44px}.node.lock{background:#eee;border-color:#ccc;filter:grayscale(1);cursor:not-allowed}
+.node.done{background:#dff7e4;border-color:var(--g)}
+.bar{height:14px;background:#e6eef5;border-radius:10px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--y),var(--o));transition:width .4s}
+.sec{display:inline-block;background:var(--p);color:#fff;border-radius:14px;padding:4px 14px;font-weight:700;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.tile{font:inherit;font-size:clamp(34px,9vw,54px);font-weight:800;aspect-ratio:1;border:4px solid transparent;color:#fff;cursor:pointer;transition:.15s}
+.tile.sel{border-color:#2b3a4a;transform:scale(1.08);box-shadow:0 0 0 4px #ffc83d}
+.tile.good{outline:5px solid var(--g);animation:pop .5s}
+.pic{font-size:clamp(70px,20vw,110px);animation:bob 2.5s infinite}
+.word{font-size:clamp(38px,10vw,60px);font-weight:800}
+.blank{display:inline-block;min-width:1.4em;border-bottom:5px dashed var(--o);color:var(--g)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.opt{font:inherit;font-weight:800;font-size:clamp(20px,5vw,28px);flex:1 1 150px;min-height:76px;border:4px solid var(--b);background:#eef7ff;border-radius:20px;cursor:pointer;color:var(--ink);padding:8px}
+.opt small{display:block;font-size:15px;font-weight:600}
+.opt:disabled{opacity:.4}.opt.good{background:#c9f2d3;border-color:var(--g)}
+.opt.bad{animation:shake .4s}
+#fb{min-height:20px;margin-top:10px}
+.msg{border-radius:18px;padding:12px;font-size:clamp(18px,4.4vw,24px);font-weight:800;animation:pop .3s}
+.msg.g{background:#dff7e4;color:#1b6b3b}.msg.t{background:#fff0d6;color:#a35a00}.msg.s{background:#e3efff;color:#1f5a99}
+.msg p{margin:6px 0 0;font-size:.8em;font-weight:600}
+.ov{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.ov .card{max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.lb{width:100%;border-collapse:collapse;font-size:20px}.lb td{padding:8px;border-bottom:2px dashed #ddd}
+.fall{position:fixed;top:-60px;font-size:34px;z-index:30;pointer-events:none;animation:fall linear forwards}
+.stat{display:inline-block;background:#f3f7ff;border-radius:16px;padding:10px 18px;margin:5px;font-weight:800}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="hud"><div class="pill" id="sc">⭐ 0</div><div><button class="ib" id="vb" title="الصوت" onclick="togVoice()">🗣️</button> <button class="ib" id="mb" title="الموسيقى" onclick="togMus()">🎵</button> <button class="ib" onclick="lbShow()" title="المتصدرون">🏆</button></div></div>
+<main id="m"></main>
+<div id="forest"><span>🌳</span><span>🌸</span><span>🌲</span><span>🍄</span><span>🌳</span><span>🌼</span><span>🌲</span></div>
+<script>
+const $=id=>document.getElementById(id),M=$('m');
+const T={'ة':'التاء المربوطة','ت':'التاء المفتوحة','ه':'الهاء'},N={'ة':'تاء مربوطة','ت':'تاء مفتوحة','ه':'هاء'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const S={name:'',score:0,ok:0,bad:0,log:[],badges:[],unlocked:1,ch:0,qi:0,att:0,end:false};
+let voice=true,mus=false,mt,ac,qs=[];
+
+/* ===== صوت ===== */
+function say(t){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function A(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,d,type,v,at){const a=A();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+(at||0);o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(v||.1,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}
+function clap(){const a=A();if(!a)return;for(let k=0;k<7;k++){const b=a.createBuffer(1,2200,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=.15;s.connect(g);g.connect(a.destination);s.start(a.currentTime+k*.11)}}
+function sfx(k){if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.09));clap()}else if(k==='no'){tone(220,.25,'sawtooth',.06);tone(180,.3,'sawtooth',.06,.15)}else if(k==='win'){[523,659,784,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.12,i*.14));clap()}}
+function togMus(){mus=!mus;$('mb').textContent=mus?'🎶':'🎵';$('mb').style.opacity=mus?1:.55;clearInterval(mt);if(mus){const sc=[262,294,330,392,440,523];A();mt=setInterval(()=>tone(sc[Math.random()*6|0],1.1,'sine',.035),650)}}
+function togVoice(){voice=!voice;$('vb').style.opacity=voice?1:.45;if(!voice&&window.speechSynthesis)speechSynthesis.cancel()}
+$('mb').style.opacity=.55;
+function rain(arr,n){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fall';e.textContent=arr[i%arr.length];e.style.left=Math.random()*95+'vw';e.style.animationDuration=(2.5+Math.random()*2.5)+'s';e.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+
+/* ===== بيانات ===== */
+const W2=[['وردة','🌹','ة'],['بنت','👧','ت'],['وجه','🙂','ه'],['شجرة','🌳','ة'],['بيت','🏠','ت'],['مياه','💧','ه'],['فراشة','🦋','ة'],['حوت','🐋','ت'],['فواكه','🍓','ه'],['مدرسة','🏫','ة'],['نبات','🌱','ت'],['شفاه','👄','ه']];
+const W3=[['وردة','🌹'],['بنت','👧'],['وجه','🙂'],['شجرة','🌳'],['بيت','🏠'],['مياه','💧']];
+const TF=[['مدرسة','ة','ة'],['بنت','ت','ت'],['وجه','ة','ه'],['شجرة','ه','ة'],['بيت','ت','ت'],['مياه','ه','ه']];
+const ex=(l,w)=>l==='ة'?`تنتهي ${w} بتاء مربوطة، نكتبها في آخر الاسم المؤنث ونقف عليها بصوت الهاء.`:l==='ت'?`تنتهي ${w} بتاء مفتوحة، ونقف عليها بصوت التاء.`:`تنتهي ${w} بهاء، وهي حرف أصلي في الكلمة.`;
+const OTH='بنثحدرسملكوقعغف'.split('');
+function mk1(){return ['ة','ت','ه'].map(l=>{const o=['ة','ت','ه'].filter(x=>x!==l);let t=[l,l,l,l,o[0],o[0],o[1],o[1],...sh(OTH).slice(0,4)];return{k:'find',p:`اختر جميع الحروف التي تمثل ${T[l]}`,l,tiles:sh(t)}})}
+function mk2(){let q=[];['ة','ت','ه'].forEach(l=>sh(W2.filter(w=>w[2]===l)).slice(0,2).forEach(w=>q.push(w)));return sh(q).map(w=>({k:'opt',p:'بماذا تنتهي هذه الكلمة؟',top:`<div class="pic">${w[1]}</div><div class="word">${w[0]}</div>`,opts:['ة','ت','ه'].map(l=>[l,N[l]]),a:w[2],ex:ex(w[2],w[0]),say:`بماذا تنتهي كلمة ${w[0]}؟`}))}
+function mk3(){const a=W3.map(w=>{const l=w[0].slice(-1);return{k:'opt',sec:'الجزء الأول: أكمل الكلمة',p:'أكمل الكلمة بالحرف المناسب',top:`<div class="pic">${w[1]}</div><div class="word">${w[0].slice(0,-1)}ـ<span class="blank" id="bl">؟</span></div>`,opts:['ة','ت','ه'].map(x=>[x,N[x]]),a:l,fill:1,ex:ex(l,w[0]),say:`أكمل كلمة ${w[0].slice(0,-1)}، بالحرف المناسب`}});
+const b=TF.map(t=>({k:'opt',sec:'الجزء الثاني: صح أم خطأ',p:`كلمة (${t[0]}) تنتهي ب${N[t[1]]}`,top:'',opts:[[1,'✔ صح'],[0,'✘ خطأ']],a:t[1]===t[2]?1:0,ex:ex(t[2],t[0]),say:`كلمة ${t[0]} تنتهي ب${N[t[1]]}. صح أم خطأ؟`}));return a.concat(b)}
+const CH=[{n:'مكتشف الحروف',i:'🔍',mk:mk1},{n:'العبقري الصغير',i:'🧠',mk:mk2},{n:'بطل الحروف',i:'🦸',mk:mk3}];
+
+/* ===== شاشات ===== */
+function lbGet(){try{return JSON.parse(localStorage.getItem('abtal_lb')||'[]')}catch(e){return[]}}
+function lbSave(){try{const l=lbGet();l.push({n:S.name,s:S.score,d:new Date().toLocaleDateString('ar-EG')});l.sort((a,b)=>b.s-a.s);localStorage.setItem('abtal_lb',JSON.stringify(l.slice(0,20)))}catch(e){}}
+function lbHtml(){const l=lbGet().slice(0,8);return l.length?`<table class="lb">${l.map((r,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(r.n)}</td><td>⭐ ${r.s}</td></tr>`).join('')}</table>`:'<p>لا توجد نتائج بعد، كن أول بطل!</p>'}
+function modal(h){const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card">${h}<button class="btn o" onclick="this.closest('.ov').remove()">حسنا ✔</button></div>`;document.body.appendChild(d)}
+function lbShow(){modal('<h2>🏆 لوحة المتصدرين</h2>'+lbHtml())}
+function help(){modal('<h2>📖 تعليمات اللعبة</h2><p style="font-size:20px;line-height:1.8;text-align:right">١. اكتب اسمك وابدأ المغامرة.<br>٢. أنجز ثلاثة تحديات بالترتيب لتفتح الغابة السحرية.<br>٣. لكل سؤال محاولتان، والإجابة الصحيحة بعشر نقاط.<br>٤. اضغط 🔊 لتسمع السؤال، و🎵 للموسيقى.<br>٥. اجمع الشارات الثلاث لتصبح بطل الحروف!</p>')}
+function home(){S.end=false;$('sc').textContent='⭐ 0';M.innerHTML=`<div class="card"><h1>مغامرة أبطال الحروف</h1><div class="hero">👦🌳👧</div><div class="letters">ة &nbsp; ت &nbsp; ه</div><p style="font-size:20px">ساعد أبطال الغابة على جمع كنوز الحروف!</p><input id="nm" maxlength="14" placeholder="اكتب اسمك هنا" autocomplete="off"><br><button class="btn" onclick="start()">🚀 ابدأ المغامرة</button><button class="btn b" onclick="help()">📖 تعليمات اللعبة</button><button class="btn p" onclick="lbShow()">🏆 المتصدرون</button></div>`;}
+function start(){const v=$('nm').value.trim();if(!v){$('nm').style.borderColor='#ef5b5b';$('nm').focus();say('اكتب اسمك أولا');return}Object.assign(S,{name:v,score:0,ok:0,bad:0,log:[],badges:[],unlocked:1,ch:0,qi:0});A();say('أهلا '+v+'، اختر التحدي لتبدأ المغامرة');map()}
+function map(){$('sc').textContent='⭐ '+S.score;M.innerHTML=`<div class="card"><h2>🗺️ خريطة المغامرة</h2><p>أهلا يا ${esc(S.name)}! أنجز التحديات بالترتيب</p>${CH.map((c,i)=>{const st=S.badges.includes(i)?'done':i<S.unlocked?'':'lock';return`<button class="node ${st}" onclick="openCh(${i})"><span class="ic">${c.i}</span><span>التحدي ${['الأول','الثاني','الثالث'][i]}<br>${c.n}</span><span style="margin-right:auto;font-size:32px">${st==='done'?'✅':st==='lock'?'🔒':'▶️'}</span></button>`}).join('')}</div>`}
+function openCh(i){if(i>=S.unlocked){say('أنجز التحدي السابق أولا');sfx('no');return}S.ch=i;S.qi=0;qs=CH[i].mk();show()}
+
+/* ===== الأسئلة ===== */
+function show(){const c=CH[S.ch],q=qs[S.qi];S.att=0;let area='';
+if(q.k==='find'){area=`<div class="grid">${q.tiles.map((t,i)=>{const col=['#ef5b5b','#3b9be8','#2e9e5b','#a56ce0','#ff8a3d','#e0508f'][Math.random()*6|0],br=['50%','18px','30% 70% 60% 40%','8px'][Math.random()*4|0];return`<button class="tile" data-i="${i}" style="background:${col};border-radius:${br}" onclick="this.classList.toggle('sel');sfx2()">${t}</button>`}).join('')}</div><button class="btn" id="chk" onclick="chk()">تحقق ✅</button>`}
+else area=`${q.top}<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" onclick="pick(${i})">${q.fill?`<span style="font-size:1.5em">${o[0]}</span><small>${o[1]}</small>`:o[1]}</button>`).join('')}</div>`;
+M.innerHTML=`<div class="card"><span class="sec">${c.i} ${c.n}${q.sec?' • '+q.sec:''}</span><div class="bar"><i style="width:${S.qi/qs.length*100}%"></i></div><small>سؤال ${S.qi+1} من ${qs.length}</small><h2>${q.p} <button class="ib" onclick="say(qs[S.qi].say||qs[S.qi].p)">🔊</button></h2>${area}<div id="fb"></div></div>`;say(q.say||q.p)}
+function sfx2(){tone(660,.08,'sine',.08)}
+function fb(c,t,x){$('fb').innerHTML=`<div class="msg ${c}">${t}${x?`<p>${x}</p>`:''}</div>`}
+function judge(ok,q,reveal,what){
+ if(ok){S.score+=10;S.ok++;$('sc').textContent='⭐ '+S.score;sfx('ok');rain(['⭐','✨','🌟'],18);fb('g','🎉 أحسنت! إجابة صحيحة',q.ex||'');say('أحسنت! إجابة صحيحة');return fin()}
+ S.bad++;S.att++;S.log.push(what);sfx('no');
+ if(S.att<2){fb('t','🤔 حاول مرة أخرى، أنت تستطيع!');say('حاول مرة أخرى، أنت تستطيع!');return false}
+ reveal();fb('s','💡 الإجابة الصحيحة موضحة أمامك',q.ex||'اختر الحروف المميزة بالأخضر.');say('لا بأس. تعلم الإجابة الصحيحة وسنكمل');return fin()}
+function fin(){document.querySelectorAll('.opt,.tile,#chk').forEach(b=>b.disabled=true);const last=S.qi===qs.length-1;$('fb').insertAdjacentHTML('beforeend',`<button class="btn o" onclick="next()">${last?'إنهاء التحدي 🎉':'التالي ⬅️'}</button>`);return true}
+function pick(i){const q=qs[S.qi],o=q.opts[i],b=document.querySelector(`.opt[data-i="${i}"]`);
+ judge(o[0]===q.a,q,()=>{const k=q.opts.findIndex(x=>x[0]===q.a);document.querySelector(`.opt[data-i="${k}"]`).classList.add('good')},q.p+' ← '+o[1]);
+ if(o[0]===q.a){b.classList.add('good');if(q.fill)$('bl').textContent=q.a}else{b.classList.add('bad');b.disabled=true}}
+function chk(){const q=qs[S.qi],ts=[...document.querySelectorAll('.tile')],sel=ts.filter(t=>t.classList.contains('sel')).map(t=>+t.dataset.i);
+ if(!sel.length){fb('t','اختر حرفا واحدا على الأقل');return}
+ const want=q.tiles.map((t,i)=>t===q.l?i:-1).filter(i=>i>=0),ok=sel.length===want.length&&want.every(i=>sel.includes(i));
+ const r=judge(ok,q,()=>{ts.forEach(t=>{t.classList.remove('sel');if(q.tiles[t.dataset.i]===q.l)t.classList.add('good')})},q.p);
+ if(ok)ts.forEach(t=>{t.classList.remove('sel');if(q.tiles[t.dataset.i]===q.l)t.classList.add('good')});else if(!r)ts.forEach(t=>t.classList.remove('sel'))}
+function next(){if(S.qi<qs.length-1){S.qi++;show()}else finish()}
+function finish(){const c=CH[S.ch];if(!S.badges.includes(S.ch))S.badges.push(S.ch);S.unlocked=Math.max(S.unlocked,S.ch+2);sfx('win');rain(['🎈','⭐','🎊'],26);say('مبروك! حصلت على شارة '+c.n);
+ const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card"><div class="hero">${c.i}</div><h2>🏅 شارة «${c.n}»</h2><p style="font-size:20px">رصيدك الآن ${S.score} نقطة</p><button class="btn" id="go">${S.ch===2?'اكتشف النتيجة 🏆':'العودة إلى الخريطة 🗺️'}</button></div>`;document.body.appendChild(d);
+ $('go').onclick=()=>{d.remove();S.ch===2?endScr():map()}}
+function endScr(){lbSave();const bd=S.badges.map(i=>`<span class="stat">${CH[i].i} ${CH[i].n}</span>`).join('');$('sc').textContent='⭐ '+S.score;
+ M.innerHTML=`<div class="card"><div class="hero">🏆</div><h1>مبروك! أصبحت بطل الحروف</h1><h2>${esc(S.name)}</h2><span class="stat">⭐ النقاط: ${S.score}</span><span class="stat">✅ صحيحة: ${S.ok}</span><span class="stat">❌ محاولات خاطئة: ${S.bad}</span><div>${bd}</div><h2>🏆 المتصدرون</h2>${lbHtml()}<button class="btn" onclick="home()">🔁 إعادة اللعب</button></div>`;
+ setTimeout(()=>{rain(['🎈','⭐','🎉','🌟','🎈'],40);say('مبروك يا '+S.name+'! أصبحت بطل الحروف')},300)}
+home();
+</script>
+</body>
+</html>
